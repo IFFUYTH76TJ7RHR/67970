@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AliExpress Codes</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #cb2d3e, #ef473a);
+            color: white;
+            text-align: center;
+        }
+        .container {
+            background-color: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            max-width: 500px;
+            margin: auto;
+        }
+        h1 {
+            margin-bottom: 10px;
+        }
+        input, select {
+            padding: 8px;
+            border-radius: 5px;
+            border: none;
+            margin-top: 10px;
+            width: 200px;
+            text-align: center;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: white;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #codesContainer {
+            margin-top: 20px;
+        }
+        .code-box {
+            background-color: rgba(0,0,0,0.3);
+            padding: 8px;
+            border-radius: 5px;
+            margin: 5px;
+            display: inline-block;
+        }
+        #copyButton {
+            display: none;
+            background: #00c853;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AliExpress Code Generator</h1>
+        <p>Generate random codes for AliExpress below.</p>
+        <label>Number of Codes:</label><br>
+        <input type="number" id="codeCount" value="10" min="1" max="100"><br>
+        <label>Code Length:</label><br>
+        <select id="codeLength">
+            <option value="10">10</option>
+            <option value="15">15</option>
+        </select><br>
+        <button onclick="generateCodes()">Generate Codes</button>
+        <button id="copyButton" onclick="copyCodes()">Copy Codes</button>
+        <div id="codesContainer"></div>
+    </div>
+
+    <script>
+        const chars = "0123456789";
+
+        function generateCodes() {
+            let count = document.getElementById("codeCount").value;
+            let length = parseInt(document.getElementById("codeLength").value);
+            let codesContainer = document.getElementById("codesContainer");
+            codesContainer.innerHTML = "";
+
+            for (let i = 0; i < count; i++) {
+                let code = "";
+                for (let j = 0; j < length; j++) {
+                    code += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                let codeDiv = document.createElement("div");
+                codeDiv.className = "code-box";
+                codeDiv.textContent = code;
+                codesContainer.appendChild(codeDiv);
+            }
+
+            document.getElementById("copyButton").style.display = "inline-block";
+        }
+
+        function copyCodes() {
+            let codes = document.querySelectorAll('.code-box');
+            let result = "";
+            codes.forEach(c => result += c.textContent + "\n");
+            navigator.clipboard.writeText(result).then(() => {
+                alert("تم نسخ الأكواد بنجاح");
+            });
+        }
+    </script>
+</body>
+</html>
